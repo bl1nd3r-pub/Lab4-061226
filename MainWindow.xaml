@@ -1,0 +1,38 @@
+﻿<Window x:Class="Lab4_061226.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:local="clr-namespace:Lab4_061226"
+        mc:Ignorable="d"
+        Title="Товары" Height="450" Width="800">
+    <Grid Margin="10">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+        </Grid.RowDefinitions>
+
+        <StackPanel Grid.Row="0" Orientation="Horizontal" Margin="0,0,0,10">
+            <TextBox x:Name="SearchBox" Width="200" Margin="0,0,10,0" 
+                     TextChanged="SearchBox_TextChanged"/>
+            <ComboBox x:Name="TypeFilter" Width="150" Margin="0,0,10,0"
+                      SelectionChanged="TypeFilter_SelectionChanged"/>
+            <Button Content="Сортировать по цене" Click="SortButton_Click"/>
+        </StackPanel>
+
+        <DataGrid Grid.Row="2" x:Name="ProductsGrid" 
+                  AutoGenerateColumns="False" IsReadOnly="True">
+            <DataGrid.Columns>
+                <DataGridTextColumn Header="ID" Binding="{Binding Id}"/>
+                <DataGridTextColumn Header="Название" Binding="{Binding Name}"/>
+                <DataGridTextColumn Header="Артикул" Binding="{Binding Art}"/>
+                <DataGridTextColumn Header="Мин. цена" Binding="{Binding MinPrice}"/>
+                <DataGridTextColumn Header="Материал" 
+                    Binding="{Binding MaterialNavigation.Name}"/>
+                <DataGridTextColumn Header="Тип" 
+                    Binding="{Binding TypeNavigation.Name}"/>
+            </DataGrid.Columns>
+        </DataGrid>
+    </Grid>
+</Window>
